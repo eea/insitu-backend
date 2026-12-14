@@ -15,18 +15,36 @@ pipeline {
   }
   
   stages {
-    stage('Build & Test') {
+    stage('Build & Test & Push') {
       environment {
+        // Unique per build (job + branch + build number), so concurrent builds never share an image name
         TAG = BUILD_TAG.toLowerCase()
       }
       steps {
         node(label: 'docker') {
           script {
+            // Final tag: git tag on tag builds, 'latest' on master, nothing to push otherwise
+            def pushTag = ''
+            if (env.TAG_NAME) {
+              pushTag = env.TAG_NAME
+            } else if (env.BRANCH_NAME == 'master') {
+              pushTag = 'latest'
+            }
             try {
               checkout scm
               sh '''docker build -t ${IMAGE_NAME}:${TAG} .'''
+              // Fails the stage (and skips the push below) if tests fail
               sh '''./test/run.sh ${IMAGE_NAME}:${TAG}'''
+              if (pushTag) {
+                sh "docker tag ${IMAGE_NAME}:${TAG} ${IMAGE_NAME}:${pushTag}"
+                docker.withRegistry('', 'eeajenkins') {
+                  docker.image("${IMAGE_NAME}:${pushTag}").push()
+                }
+              }
             } finally {
+              if (pushTag) {
+                sh script: "docker rmi ${IMAGE_NAME}:${pushTag}", returnStatus: true
+              }
               sh script: "docker rmi ${IMAGE_NAME}:${TAG}", returnStatus: true
             }
           }
