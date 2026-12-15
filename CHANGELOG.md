@@ -1,6 +1,21 @@
 # Changelog
 
 
+## [6.1.6-4](https://github.com/eea/insitu-backend/releases/tag/6.1.6-4) - 2026-12-15T14:31:22Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-2 ~ 6.1.6-3 
+
+##### eeacms/plone-backend:[6.1.6-3](https://github.com/eea/plone-backend/releases/tag/6.1.6-3)
+###### Internal
+
+- ci(jenkins): build, test and push plone-backend image to Docker Hub from Jenkins
+
+On master push eeacms/plone-backend:latest, on tag builds push the git tag,
+only after the tests pass. - [valentinab25 - [`627f99c`](https://github.com/eea/plone-backend/commit/627f99c9670813c5c7da9e77f9cd34de414d2a02)]
+
+
 ## [6.1.6-2](https://github.com/eea/insitu-backend/releases/tag/6.1.6-2) - 2026-11-12T00:31:56Z
 
 ### Plone
