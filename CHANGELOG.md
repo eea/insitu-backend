@@ -1,6 +1,23 @@
 # Changelog
 
 
+## [6.1.7-3](https://github.com/eea/insitu-backend/releases/tag/6.1.7-3) - 2026-12-17T01:09:12Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.7-2 ~ 6.1.7-3 
+
+##### eeacms/plone-backend:[6.1.7-3](https://github.com/eea/plone-backend/releases/tag/6.1.7-3)
+###### Internal
+
+- chore: build and push amd64+arm64 images from Jenkins
+
+Jenkins builds with buildx, tests the amd64 image, then pushes one
+multi-arch tag (latest on master, the git tag on tags) reusing the
+tested amd64 layers. The GitHub Actions arm64 workflow is removed. - [valentinab25 - [`141d9a2`](https://github.com/eea/plone-backend/commit/141d9a2b8273bce1ceb6ea222324c4a3176e05c1)]
+- chore: drop QEMU install from Jenkinsfile, the agent registers it - [valentinab25 - [`63ad1a3`](https://github.com/eea/plone-backend/commit/63ad1a3a149ceb2ccc5f9503c808575405933b58)]
+
+
 ## [6.1.7-2](https://github.com/eea/insitu-backend/releases/tag/6.1.7-2) - 2026-12-16T09:54:11Z
 
 ### Plone
