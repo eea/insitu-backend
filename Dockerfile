@@ -1,4 +1,4 @@
-FROM eeacms/plone-backend:6.1.7-2
+FROM eeacms/plone-backend:6.1.7-3
 #ENV PROFILES="eea.insitu.policy:default"
 
 COPY requirements.txt constraints.txt /app/
