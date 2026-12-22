@@ -28,13 +28,21 @@ See [release](https://github.com/eea/eea-website-backend/tree/master/RELEASE.md)
 
 ## Secret Scanning
 
-This repository uses the Betterleaks GitHub Action to scan the current
-repository content on every push and pull request. The scan uses the rules in
-`.gitleaks.toml` and uploads a `betterleaks-report` artifact when a finding is
-detected.
+This repository uses the shared
+[EEA Betterleaks action](https://github.com/eea/github-actions/tree/main/betterleaks)
+and its shared rules. An optional `.gitleaks.toml` can add rules or allowlists
+specific to this repository. Two workflows run it:
 
-If the optional SMTP secrets are configured, failed scans also send an email to
-the last commit committer. The workflow expects these repository or
+- **Betterleaks** scans the current repository content on every push, and on pull
+  requests from forks.
+- **Betterleaks history audit** scans every commit on every branch each Monday, and
+  can be started by hand from the Actions tab. See
+  [Weekly full-history audit](https://github.com/eea/github-actions/tree/main/betterleaks#weekly-full-history-audit).
+
+Both upload the results as a `betterleaks-report` artifact.
+
+If the optional SMTP secrets are configured, failed push scans also send an email
+to the last commit committer. The workflow expects these repository or
 organization secrets:
 
 - `SMTP_URL`
