@@ -1,6 +1,15 @@
 # Changelog
 
 
+## [6.1.7-6](https://github.com/eea/insitu-backend/releases/tag/6.1.7-6) - 2026-12-22T18:26:07Z
+
+### Internal
+
+- chore: build and push amd64+arm64 images from Jenkins on one agent
+
+One docker agent for the whole job, no Rancher 1 upgrade stage, and the
+devel image (when DEVEL_IMAGE is set) pushed multi-arch as :latest. - [valentinab25 -  [`24cf754`](https://github.com/eea/insitu-backend/commit/24cf754d516c935a340f76f39245f9fc82c2373c)]
+
 ## [6.1.7-5](https://github.com/eea/insitu-backend/releases/tag/6.1.7-5) - 2026-12-18T00:41:57Z
 
 ### Dependency updates
