@@ -1,6 +1,44 @@
 # Changelog
 
 
+## [6.1.7-8](https://github.com/eea/insitu-backend/releases/tag/6.1.7-8) - 2026-12-23T19:11:04Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.7-4 ~ 6.1.7-5 
+
+##### eeacms/plone-backend:[6.1.7-5](https://github.com/eea/plone-backend/releases/tag/6.1.7-5)
+###### Dependency updates
+
+###### [eea.api.controlpanel](https://github.com/eea/eea.api.controlpanel/releases): 1.4 ~ 1.5
+
+* Fix: Replace ``pkg_resources`` with ``importlib.metadata`` in ``@system``
+ endpoint for Python 3.13 / setuptools compatibility.
+ [avoinea]
+* Change: Bump ``betterleaks-action`` to ``v0.3.0``.
+ [avoinea]
+
+###### [eea.kitkat](https://github.com/eea/eea.kitkat/releases): 8.5 ~ 9.0
+
+* Breaking: Remove legacy captcha browser views and REST API endpoints and add
+ upgrade step to clean up legacy captcha registry records.
+ [jladage, avoinea]
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.3 ~ 14.4
+
+* Bug fix: working copies of folderish content get a complete "Initial
+ version". Reverting a working copy to it no longer empties it and no longer
+ makes Apply fail with "Unauthorized" - refs #311249
+ [dobri1408]
+
+### Dependency updates
+
+##### [eea.api.dataconnector](https://github.com/eea/eea.api.dataconnector/releases): 14.0 ~ 15.0
+
+* Breaking: Move Flourish visualization browser views and FTI to ``eea.website.policy``.
+  [jladage, avoinea]
+
+
 ## [6.1.7-7](https://github.com/eea/insitu-backend/releases/tag/6.1.7-7) - 2026-12-23T01:30:21Z
 
 ### Plone
